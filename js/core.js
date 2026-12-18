@@ -61,6 +61,8 @@ window.X = (function () {
     sync: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99',
     sun: 'M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z',
     moon: 'M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z',
+    chat: 'M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155',
+    play: 'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z',
     up: 'M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941'
   };
   X.ic = (n, c) => '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (IC[n] || IC.doc) + '"/></svg>';
@@ -143,7 +145,7 @@ window.X = (function () {
   X.TITLES = {};
   X.SEC = {};
   X.MENU.forEach(s => s[1].forEach(m => { X.TITLES[m[0]] = m[2]; X.SEC[m[0]] = s[0]; }));
-  Object.assign(X.TITLES, { postulante: 'Ficha del postulante', participante: 'Ficha 360 del participante', edicion: 'Aula y acta', visita: 'Detalle de la visita', aula: 'Aula del participante', proyecto: 'Proyecto' });
+  Object.assign(X.TITLES, { moodle: 'Aula virtual', 'moodle-curso': 'Aula virtual', 'moodle-act': 'Aula virtual', postulante: 'Ficha del postulante', participante: 'Ficha 360 del participante', edicion: 'Aula y acta', visita: 'Detalle de la visita', aula: 'Aula del participante', proyecto: 'Proyecto' });
   X.PUBLIC = ['login', 'postular', 'verificar'];
 
   X.route = () => (location.hash || '').replace('#', '') || '';
@@ -158,6 +160,7 @@ window.X = (function () {
     if (X.PUBLIC.includes(r)) { root.innerHTML = X.V[r](); after(); return; }
     if (!X.S.user) { r = 'login'; root.innerHTML = X.V.login(); after(); return; }
     const home = X.S.user.key === 'participante' ? 'p-inicio' : 'inicio';
+    if (r.startsWith('moodle') && X.V[r]) { let h; try { h = X.V[r](); } catch (e) { console.error(e); h = '<p style="padding:24px">No se pudo abrir el aula. <a href="#' + home + '">Volver</a></p>'; } root.innerHTML = h; after(); return; }
     if (!r || !X.V[r] || !X.can(r)) r = home;
     let body;
     try { body = X.V[r](); } catch (e) { console.error(e); body = '<div class="card">No se pudo mostrar esta pantalla. <button class="btn sm" data-go="' + home + '">Volver al inicio</button></div>'; }
