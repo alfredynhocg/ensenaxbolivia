@@ -323,3 +323,14 @@ td.w,.cert td{white-space:normal}
 .md-sumbox{background:#f8f9fa;border-radius:8px;padding:14px 18px;margin-bottom:16px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .md-lbl{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;width:100%}
 @media(max-width:900px){.md-drawer{display:none}.md-main{padding:16px}.md-nav>a:not(.md-brand){display:none}.md-un{display:none}}
+/* modo claro: menú lateral con el verde de Enseña por Bolivia */
+:root:not([data-theme=dark]) .side{background:#125441;border-right-color:#0E4334;scrollbar-color:rgba(255,255,255,.25) transparent}
+:root:not([data-theme=dark]) .side .logo{margin:14px 0 6px;height:auto}
+:root:not([data-theme=dark]) .side .logo img{background:#fff;border-radius:10px;padding:8px 14px;height:64px}
+:root:not([data-theme=dark]) .side .sec{color:#9FCDB4}
+:root:not([data-theme=dark]) .side a{color:#E3F1E9}
+:root:not([data-theme=dark]) .side a svg{color:#9FCDB4}
+:root:not([data-theme=dark]) .side a:hover{background:rgba(255,255,255,.08);color:#fff}
+:root:not([data-theme=dark]) .side a.on{background:rgba(255,255,255,.16);color:#fff}
+:root:not([data-theme=dark]) .side a:hover svg,:root:not([data-theme=dark]) .side a.on svg{color:#fff}
+:root:not([data-theme=dark]) .side .foot{border-top-color:rgba(255,255,255,.15)}
