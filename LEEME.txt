@@ -1,0 +1,10 @@
+DEMO SIGE-ExB · Enseña por Bolivia
+
+Cómo abrirla:
+1. Descomprime la carpeta.
+2. Haz doble clic en index.html (se abre en Chrome, Edge o Firefox).
+3. Elige un perfil de prueba y usa el botón "Guía de la demo" para seguir los recorridos.
+
+No necesita instalación ni servidor. Los datos son ficticios.
+Los cambios se guardan solo en tu navegador; "Reiniciar demo" vuelve a los datos iniciales.
+Para publicarla en un servidor, sube la carpeta completa tal como está.

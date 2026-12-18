@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo SIGE-ExB · Enseña por Bolivia</title>
+<meta name="claude:search" content="Demo navegable de un sistema de gestión educativa: postulación y selección por paradas, diplomados en un aula virtual con actas y certificados, visitas de acompañamiento desde una app móvil, aulas, proyectos, alumni e indicadores de impacto. Se entra con perfiles de prueba y cada pantalla responde a los clics. Panel administrativo con menú lateral verde, tablas, fichas y modales.">
+<link rel="icon" href="img/isotipo.png">
+<script>try{var P=JSON.parse(localStorage.getItem('sige-exb-prefs')||'{}');document.documentElement.dataset.theme=P.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="loader" class="loader on" role="status" aria-live="polite"><div class="lw"><div class="lr"></div><img src="img/isotipo.png" alt="Enseña por Bolivia"></div><div class="lt">Enseña por Bolivia</div><div class="ls">Cargando…</div></div>
+<div id="app"></div>
+<div id="ov-root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views1.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/views3.js"></script>
+<script>X.boot();</script>
+</body>
+</html>
